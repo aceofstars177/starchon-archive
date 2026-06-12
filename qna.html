@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<!--https://student.oedu.se/~eb0077/starchonarchive/qna.html-->
+<html>
+<head>
+<meta charset="UTF-8">
+<title>STARCHON QUESTION TERMINAL</title>
+
+<style>
+
+@font-face {
+    font-family: "UndertaleFont";
+    src: url("DeterminationMonoWebRegular-Z5oq.ttf") format("truetype");
+}
+
+body {
+    background: black;
+    color: white;
+    font-family: "UndertaleFont", monospace;
+    text-align: center;
+}
+
+textarea {
+    font-family: "UndertaleFont", monospace;
+    width: 80%;
+    height: 150px;
+    background: black;
+    color: white;
+    border: 3px solid purple;
+    padding: 10px;
+    font-size: 1.1em;
+}
+
+button {
+    margin-top: 20px;
+    padding: 15px 30px;
+    background: black;
+    color: white;
+    border: 3px solid yellow;
+    cursor: pointer;
+}
+
+button:hover {
+    border-color: red;
+    color: red;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>
+    STARCHON QUESTION TERMINAL
+</h1>
+
+<p>
+    Got any questions for our favorite guy?<br>
+    Put them below and you might just get lucky!!!
+</p>
+
+<form id="questionForm">
+
+    <textarea
+        id="questionInput"
+        placeholder="TYPE YOUR QUESTION..."
+        required
+    ></textarea>
+
+    <br>
+
+    <button type="submit">
+        SUBMIT
+    </button>
+
+</form>
+
+<p id="status"></p>
+
+<script>
+
+const form = document.getElementById("questionForm");
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const question =
+    document.getElementById("questionInput").value;
+
+    const response = await fetch("submit.php", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+
+        body:
+        "question=" + encodeURIComponent(question)
+
+    });
+
+    const result = await response.text();
+
+    // BLACK OUT THE PAGE
+    document.body.innerHTML = `
+
+        <div id="archiveScreen">
+
+            Thank you for your feedback. May we meet again!
+
+        </div>
+
+    `;
+
+    // STYLE THE SCREEN
+    document.body.style.background = "black";
+    document.body.style.color = "white";
+    document.body.style.display = "flex";
+    document.body.style.justifyContent = "center";
+    document.body.style.alignItems = "center";
+    document.body.style.height = "100vh";
+    document.body.style.margin = "0";
+    document.body.style.fontFamily =
+    '"UndertaleFont", monospace';
+
+    document.getElementById("archiveScreen").style.fontSize =
+    "3em";
+
+    // WAIT A FEW SECONDS THEN REDIRECT
+    setTimeout(() => {
+
+        window.location.href =
+        "https://student.oedu.se/~eb0077/starchonarchive/mainpage.html";
+
+    }, 3500);
+
+});
+
+</script>
+
+</body>
+</html>

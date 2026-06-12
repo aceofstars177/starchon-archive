@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>*(And when the light goes off?)</title>
+  <style>
+    @font-face {
+      font-family: "UndertaleFont";
+      src: url("DeterminationMonoWebRegular-Z5oq.ttf") format("truetype");
+    }
+
+    body {
+      background: black;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      min-height: 90vh;
+      font-family: "UndertaleFont";
+      color: white;
+      text-align: center;
+    }
+
+    p { font-size: 2em; margin: 10px 0; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <img id="star" src="light.png" onclick="toggle()">
+
+  <audio id="sound" src="starchonned.ogg"></audio>
+
+  <script>
+    function toggle() {
+      const star = document.getElementById('star');
+      const load = document.getElementById('load');
+      const click = document.getElementById('click');
+      const sound = document.getElementById('sound');
+
+      star.src = star.src.includes('Starchon_v5.png') ? 'light.png' : 'dark.gif';
+
+      load.classList.toggle('hidden');
+      click.classList.toggle('hidden');
+
+      if (sound.paused) sound.play();
+      else { sound.pause(); sound.currentTime = 0; }
+    }
+  </script>
+
+</body>
+</html>

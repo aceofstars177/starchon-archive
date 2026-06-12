@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<!-- MOBILE SUPPORT -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>Points: 0</title>
+
+<style>
+
+@font-face {
+    font-family: "UndertaleFont";
+    src: url("DeterminationMonoWebRegular-Z5oq.ttf") format("truetype");
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background: black;
+    color: white;
+    font-family: "UndertaleFont", monospace;
+
+    cursor: crosshair;
+
+    /* MOBILE FIXES */
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.enemy {
+    position: absolute;
+    image-rendering: pixelated;
+    cursor: pointer;
+
+    transition: opacity 1.5s;
+
+    pointer-events: auto;
+
+    user-select: none;
+    -webkit-user-drag: none;
+
+    /* MOBILE */
+    touch-action: manipulation;
+}
+
+.point-popup {
+    position: absolute;
+    color: white;
+    font-size: 1.2em;
+
+    pointer-events: none;
+
+    animation: floatUp 1s forwards;
+
+    text-shadow: 2px 2px black;
+}
+
+@keyframes floatUp {
+
+    from {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio
+    id="music"
+    autoplay
+    loop
+    muted
+    playsinline
+>
+    <source src="spamton_dance.ogg" type="audio/mp3">
+</audio>
+
+<script>
+
+let score = 0;
+
+// MUSIC
+
+const music =
+document.getElementById("music");
+
+// FORCE AUTOPLAY
+
+window.addEventListener("load", () => {
+
+    music.play();
+
+});
+
+// UNMUTE ON FIRST TOUCH/CLICK
+
+function enableAudio() {
+
+    music.muted = false;
+
+    music.play();
+
+    document.removeEventListener(
+        "touchstart",
+        enableAudio
+    );
+
+    document.removeEventListener(
+        "click",
+        enableAudio
+    );
+
+}
+
+document.addEventListener(
+    "touchstart",
+    enableAudio
+);
+
+document.addEventListener(
+    "click",
+    enableAudio
+);
+
+// ENEMY TYPES
+
+const enemyTypes = [
+
+    {
+        chance: 70,
+        normal: "ENEMY_BIRD.gif",
+        hit: "ENEMY_DAMAGE.png",
+        points: 10,
+        width: 80
+    },
+
+    {
+        chance: 1,
+        normal: "ENEMY_EVERY.gif",
+        hit: "ENEMY_EVERY.gif",
+        points: 0,
+        width: 80
+    },
+
+    {
+        chance: 10,
+        normal: "ENEMY_PINK.gif",
+        hit: "ENEMY_PINK_DAMAGE.png",
+        points: 100,
+        width: 80
+    },
+
+    {
+        chance: 5,
+        normal: "ENEMY_GREEN.gif",
+        hit: "ENEMY_GREEN_DAMAGE.png",
+        points: 250,
+        width: 80
+    }
+
+];
+
+// UPDATE SCORE
+
+function updateScore() {
+
+    document.title =
+    "Points: " + score;
+
+}
+
+// CHOOSE ENEMY TYPE
+
+function chooseEnemyType() {
+
+    const totalChance =
+    enemyTypes.reduce(
+        (sum, enemy) => sum + enemy.chance,
+        0
+    );
+
+    let random =
+    Math.random() * totalChance;
+
+    for (const enemy of enemyTypes) {
+
+        random -= enemy.chance;
+
+        if (random <= 0) {
+            return enemy;
+        }
+
+    }
+
+    return enemyTypes[0];
+
+}
+
+// POINT POPUP
+
+function createPointPopup(x, y, points) {
+
+    const popup =
+    document.createElement("div");
+
+    popup.className =
+    "point-popup";
+
+    popup.innerText =
+    "+" + points;
+
+    popup.style.left =
+    x + "px";
+
+    popup.style.top =
+    y + "px";
+
+    document.body.appendChild(popup);
+
+    setTimeout(() => {
+
+        popup.remove();
+
+    }, 1000);
+
+}
+
+// HIT ENEMY
+
+function hitEnemy(enemy, type, x, y, move) {
+
+    if (enemy.dataset.clicked) return;
+
+    enemy.dataset.clicked = "true";
+
+    enemy.src =
+    type.hit;
+
+    // FREEZE SCORE AT 2009
+
+    if (score < 2009) {
+
+        score += type.points;
+
+        if (score > 2009) {
+            score = 2009;
+        }
+
+    }
+
+    updateScore();
+
+    createPointPopup(
+        x + 20,
+        y,
+        type.points
+    );
+
+    clearInterval(move);
+
+    // FALL EFFECT
+
+    let fallSpeed = 0;
+    let currentY = y;
+    let rotation = 0;
+
+    const fall = setInterval(() => {
+
+        fallSpeed += 0.4;
+
+        currentY += fallSpeed;
+
+        rotation += 6;
+
+        enemy.style.top =
+        currentY + "px";
+
+        enemy.style.transform =
+        "rotate(" + rotation + "deg)";
+
+        enemy.style.opacity =
+        Math.max(
+            0,
+            1 - (currentY / window.innerHeight)
+        );
+
+        if (currentY > window.innerHeight + 200) {
+
+            clearInterval(fall);
+
+            enemy.remove();
+
+        }
+
+    }, 16);
+
+}
+
+// SPAWN ENEMY
+
+function spawnEnemy() {
+
+    const type =
+    chooseEnemyType();
+
+    const enemy =
+    document.createElement("img");
+
+    enemy.src =
+    type.normal;
+
+    enemy.className =
+    "enemy";
+
+    enemy.style.width =
+    type.width + "px";
+
+    enemy.draggable = false;
+
+    const y =
+    Math.random() *
+    (window.innerHeight - 120);
+
+    enemy.style.top =
+    y + "px";
+
+    let x =
+    window.innerWidth + 150;
+
+    enemy.style.left =
+    x + "px";
+
+    document.body.appendChild(enemy);
+
+    let speed =
+    1 + Math.random() * 2;
+
+    const move = setInterval(() => {
+
+        x -= speed;
+
+        enemy.style.left =
+        x + "px";
+
+        if (x < -150) {
+
+            clearInterval(move);
+
+            enemy.remove();
+
+        }
+
+    }, 16);
+
+    // DESKTOP CLICK
+
+    enemy.addEventListener("click", () => {
+
+        hitEnemy(
+            enemy,
+            type,
+            x,
+            y,
+            move
+        );
+
+    });
+
+    // MOBILE TOUCH
+
+    enemy.addEventListener("touchstart", (event) => {
+
+        event.preventDefault();
+
+        hitEnemy(
+            enemy,
+            type,
+            x,
+            y,
+            move
+        );
+
+    });
+
+}
+
+// SPAWN RATE
+
+setInterval(spawnEnemy, 2200);
+
+// INITIAL SCORE
+
+updateScore();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<!--https://student.oedu.se/~eb0077/starchonarchive-->
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<!-- MOBILE -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>STARCHON ARCHIVE!!</title>
+
+<style>
+
+@font-face {
+    font-family: "UndertaleFont";
+    src: url("DeterminationMonoWebRegular-Z5oq.ttf") format("truetype");
+}
+
+body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: "UndertaleFont", monospace;
+    text-align: center;
+    font-size: 1.5em;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    overflow: hidden;
+    white-space: nowrap;
+    background: purple;
+    padding: 14px;
+    font-size: 30px;
+    letter-spacing: 2px;
+}
+
+.scroll-text {
+    display: inline-block;
+    padding-left: 100%;
+    animation: scroll-left 15s linear infinite;
+}
+
+@keyframes scroll-left {
+    from { transform: translateX(0%); }
+    to { transform: translateX(-100%); }
+}
+
+@keyframes spinText {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.logo-row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 80px;
+    margin-top: 20px;
+}
+
+.logo img {
+    width: 400px;
+    image-rendering: pixelated;
+}
+
+.side-area {
+    width: 220px;
+    margin-top: 100px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.side-img,
+.audio-gif {
+    image-rendering: pixelated;
+}
+
+.side-img {
+    width: 180px;
+}
+
+.side-text {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.papyrus-side-text {
+    font-family: Papyrus;
+    font-size: 1.6em;
+    color: white;
+    letter-spacing: 2px;
+    animation: spinText 6s linear infinite;
+}
+
+.internet-side-text {
+    font-family: "Comic Sans MS", cursive;
+    font-size: 1.3em;
+    color: #ffff66;
+    text-shadow: 2px 2px purple;
+    transform: scaleX(1.15);
+}
+
+.section-title,
+.music-title {
+    letter-spacing: 2px;
+}
+
+.section-title {
+    margin-top: 30px;
+    font-size: 22px;
+}
+
+.music-section {
+    margin-top: 120px;
+}
+
+.music-title {
+    margin-bottom: 20px;
+    font-size: 26px;
+}
+
+.audio-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 80px;
+}
+
+.audio-gif {
+    width: 100px;
+}
+
+.boxes,
+.purple-box-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.boxes {
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.purple-box-container {
+    display: none;
+}
+
+.box,
+.purple-box {
+    background: black;
+    color: white;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: 0.2s;
+}
+
+.box {
+    width: 180px;
+    padding: 24px;
+    border: 3px solid yellow;
+}
+
+.purple-box {
+    width: 420px;
+    padding: 30px;
+    border: 3px solid purple;
+}
+
+.box:hover,
+.purple-box:hover {
+    color: white;
+    border-color: white;
+    transform: scale(1.03);
+}
+
+.text-block {
+    width: 70%;
+    margin: 40px auto;
+    padding-top: 20px;
+    line-height: 1.6;
+    border-top: 1px solid white;
+}
+
+.tv-caption {
+    margin: 10px 0 60px;
+    color: #777;
+    font-size: 0.55em;
+    line-height: 1.4;
+}
+
+.overlay,
+.popup {
+    display: none;
+    position: fixed;
+}
+
+.overlay {
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+}
+
+.popup {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+
+    width: 700px;
+    max-width: 85vw;
+    max-height: 75vh;
+
+    overflow-y: auto;
+
+    padding: 32px;
+
+    background: black;
+    border: 3px solid purple;
+
+    text-align: left;
+    line-height: 1.6;
+    white-space: pre-wrap;
+
+    box-sizing: border-box;
+}
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 768px) {
+
+    body {
+        font-size: 1em;
+        padding: 10px;
+    }
+
+    header {
+        font-size: 18px;
+        padding: 10px;
+    }
+
+    .logo-row {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .logo img {
+        width: 80%;
+        max-width: 300px;
+    }
+
+    .side-area {
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .side-img {
+        width: 120px;
+    }
+
+    .papyrus-side-text,
+    .internet-side-text {
+        font-size: 1.1em;
+    }
+
+    .section-title {
+        font-size: 18px;
+        margin-top: 20px;
+    }
+
+    .music-title {
+        font-size: 20px;
+    }
+
+    .audio-row {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .audio-gif {
+        width: 70px;
+    }
+
+    .box,
+    .purple-box {
+        width: 90%;
+        max-width: 320px;
+        padding: 18px;
+        font-size: 0.95em;
+    }
+
+    .text-block {
+        width: 95%;
+        font-size: 0.95em;
+    }
+
+    #tvScreen {
+        width: 80%;
+        height: auto;
+        max-width: 260px;
+    }
+
+    .tv-caption {
+        font-size: 0.7em;
+        padding: 0 10px;
+    }
+
+    .popup {
+        width: 95vw;
+        max-height: 80vh;
+        padding: 20px;
+        font-size: 0.9em;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="scroll-text" id="headerText">
+        THE [real] STARCHON ARCHIVE!!!
+    </div>
+</header>
+
+<div class="logo-row">
+
+    <div class="side-area">
+
+        <div class="side-text papyrus-side-text">
+            WOW!!!
+        </div>
+    </div>
+
+    <div class="logo">
+        <img id="logo" src="star1.png" alt="STAR 2 ECLECTIC BOOGALOO">
+    </div>
+
+    <div class="side-area">
+
+        <div class="side-text internet-side-text">
+            Straight from 2009!
+        </div>
+    </div>
+
+</div>
+
+<div class="section-title">
+    NEW TO THE ARCHIVE?
+</div>
+
+<div class="boxes" id="normalBoxes">
+
+    <div class="box" onclick="openPopup(archiveText)">
+        ABOUT ARCHIVE
+    </div>
+
+    <div class="box" onclick="openPopup(starchonText)">
+        ABOUT STARCHON
+    </div>
+
+    <div class="box" onclick="openPopup(charityText)">
+        CHARITY
+    </div>
+
+    <div class="box" onclick="openPopup(creditsText)">
+        CREDITS
+    </div>
+
+</div>
+
+<div class="purple-box-container" id="secretBox">
+
+    <div class="purple-box"
+         onclick="openPopup(secretText)">
+
+        STRANGER
+
+    </div>
+
+</div>
+
+<div class="music-section">
+
+    <div class="music-title">
+        HAVE A SAMPLE OF OUR FUNKIEST [t00ns]!!
+    </div>
+
+    <div class="audio-row">
+
+        <img class="audio-gif" src="Jumping_Starchon1.gif" alt="SUCH A SCAMP">
+
+        <audio id="musicPlayer" controls>
+            <source id="musicSource" src="starchon_world.mp3" type="audio/mp3" alt="Soond">
+        </audio>
+
+        <img class="audio-gif" src="Jumping_Starchon1.gif" alt="SUCH A SCAMP">
+
+    </div>
+
+</div>
+
+<div class="text-block">
+    <p>
+        What's this funny-looking screen?<br>
+        View classics from the golden age of entertainment below!!!
+    </p>
+</div>
+
+<a id="tvLink" href="#">
+    <img id="tvScreen" src="TV1.png" width="310" height="334" alt="Take a look at the telly">
+</a>
+
+<div class="tv-caption">
+    <p>
+        ARCHIVE OF NO:1 RATED SHOW 2007!<br>
+        content restored and archived entirely legally<br>
+        viewer discretion is advised.
+    </p>
+</div>
+
+<div class="overlay" id="overlay" onclick="closePopup()"></div>
+
+<div class="popup" id="popup">
+    <div id="popupText"></div>
+</div>
+
+<script>
+
+const logo = document.getElementById("logo");
+const headerText = document.getElementById("headerText");
+
+const musicSource = document.getElementById("musicSource");
+const musicPlayer = document.getElementById("musicPlayer");
+
+const tvScreen = document.getElementById("tvScreen");
+const tvLink = document.getElementById("tvLink");
+
+const leftStatic = document.getElementById("leftStatic");
+const rightStatic = document.getElementById("rightStatic");
+
+const normalBoxes = document.getElementById("normalBoxes");
+const secretBox = document.getElementById("secretBox");
+
+const popup = document.getElementById("popup");
+const overlay = document.getElementById("overlay");
+const popupText = document.getElementById("popupText");
+
+// POPUP TEXTS
+
+const archiveText = `
+WELCOME TO THE ARCHIVE MY [lovely~]S AND MY [lovely~]ETTES!!
+TAKE A [look] TAKE A [gander]
+AT THE PLACE WHERE ALL YOUR DREAMS HAVE GONE TO-
+[Rest forever]
+`;
+
+const starchonText = `
+WHO AM I??
+EAHAHAHAHAHAHAH OH YOU CRACK ME UP [user]
+STARCHON!
+STARCHON J. STARCHON, THE NO:1 STAR IN ALL THE
+IN ALL THE
+ALL
+ALL
+ALL
+
+...
+I KNOW YOU CAN'T POSSIBLY [misremember] SUCH A [Glorious Mug]!!!
+`;
+
+const charityText = `
+CHARITY?? OH NO [darlin'], THE STARCHON ARCHIVE IS A [Non-Profit-Oranization]
+OF COURSE, IF YOU WANT TO GIVE AWAY YOUR [Bling], JUST GIVE IT TO A GOOD CAUSE!!!
+[me.]
+I'M THE GOOD CAUSE.
+PLEASE HELP.
+`;
+
+const creditsText = `
+"Starchon Archive is brought to you by:"
+Ace of Stars: Creator, Programmer, Concepts, AU owner, Pixel Artist, Musician
+TheSkittishOne: Logo Art and Feedback
+Unithetimekeeper: Starchon Thumbnail Art
+LandortheGreat: Starchon VA
+Bonbuddy: Composer of "TOP OF THE WORLD!!!"
+
+`;
+
+const secretText = `
+I can't seem to quite... Recall.
+Who it was who...
+Who... It...
+Who you are
+Who you were?
+I see you wherever I look.
+But why can't I find you?
+
+...
+
+Can you even hear me?
+`;
+
+// LOGO
+
+function chooseLogo() {
+
+    const rand = Math.random();
+
+    if (rand < 0.50) return "star3.png";
+    if (rand < 0.30) return "star2.png";
+
+    return "star1.png";
+}
+
+const chosenLogo = chooseLogo();
+
+logo.src = chosenLogo;
+
+// MUSIC
+
+musicSource.src = {
+    "star1.png": "Starchon.ogg",
+    "star2.png": "starchon_world.mp3",
+    "star3.png": "starchon_shop.mp3"
+}[chosenLogo];
+
+musicPlayer.load();
+
+// TV
+
+const tvImages = [
+    "TV_GT.gif",
+    "TV_STAR.gif",
+    "TV_WHEEL.gif",
+    "TV_EGG.gif",
+    "TV_QUESTIONS.gif"
+];
+
+const chosenTV = chosenLogo === "star3.png"
+    ? "TV.gif"
+    : tvImages[Math.floor(Math.random() * tvImages.length)];
+
+tvScreen.src = chosenTV;
+
+// TV LINKS
+
+if (chosenTV === "TV_STAR.gif") {
+
+    tvLink.href =
+    "https://student.oedu.se/~eb0077/starchonarchive/notstarchonned.html";
+
+} 
+else if (chosenTV === "TV_WHEEL.gif") {
+
+    tvLink.href =
+    "https://youtu.be/cOkLAW83wAU?si=ON2oiCzI8yuqjfaA";
+
+}
+else if (chosenTV === "TV_GT.gif") {
+
+    tvLink.href =
+    "https://student.oedu.se/~eb0077/starchonarchive/lamp.html";
+
+}
+else if (chosenTV === "TV_QUESTIONS.gif") {
+
+    tvLink.href =
+    "https://student.oedu.se/~eb0077/starchonarchive/qna.html";
+
+}
+else if (chosenTV === "TV_EGG.gif") {
+
+    tvLink.href =
+    "https://student.oedu.se/~eb0077/starchonarchive/Birdgame.html";
+
+}
+else {
+
+    tvLink.href = "";
+
+}
+
+// SIDE IMAGES
+
+const sideImage = chosenLogo === "star3.png"
+    ? "omegafloweystatic.gif"
+    : "stars funky.png";
+
+leftStatic.src = sideImage;
+rightStatic.src = sideImage;
+
+// STAR3 MODE
+
+if (chosenLogo === "star3.png") {
+
+    headerText.innerHTML = "Who are you talking to?";
+
+    normalBoxes.style.display = "none";
+    secretBox.style.display = "flex";
+}
+
+// POPUPS
+
+function openPopup(text) {
+
+    popupText.innerText = text;
+
+    popup.style.display = "block";
+    overlay.style.display = "block";
+}
+
+function closePopup() {
+
+    popup.style.display = "none";
+    overlay.style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
